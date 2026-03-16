@@ -15,13 +15,29 @@ function createGrid(gridOrder) {
   }
 }
 
+function getRandomNumber(limit) {
+  return Math.floor(Math.random() * limit);
+}
+
+function getRandomColor() {
+  let red = getRandomNumber(256);
+  let green = getRandomNumber(256);
+  let blue = getRandomNumber(256);
+  return "rgb(" + red + ", " + green + ", " + blue + ")";
+}
+
 const containerDiv = document.querySelector("#container");
 const setButton = document.querySelector("#set");
 
 createGrid(16);
 
 containerDiv.addEventListener("mouseover", (event) => {
-  event.target.style.backgroundColor = "grey";
+  const squareDiv = event.target;
+  
+  if (! squareDiv.classList.contains("colored")) {
+    squareDiv.style.backgroundColor = getRandomColor();
+    squareDiv.classList.add("colored");
+  }
 });
 
 setButton.addEventListener("click", () => {
@@ -40,3 +56,4 @@ setButton.addEventListener("click", () => {
 
   createGrid(gridOrder);
 })
+
