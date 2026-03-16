@@ -37,6 +37,13 @@ containerDiv.addEventListener("mouseover", (event) => {
   if (! squareDiv.classList.contains("colored")) {
     squareDiv.style.backgroundColor = getRandomColor();
     squareDiv.classList.add("colored");
+    squareDiv.style.opacity = "0.1";
+  } else {
+    let opacity = Number(squareDiv.style.opacity);
+
+    if (opacity < 1) {
+      squareDiv.style.opacity = opacity + 0.1;
+    }
   }
 });
 
