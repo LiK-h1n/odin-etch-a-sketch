@@ -1,0 +1,41 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  height: 100%;
+}
+
+#container {
+  height: 100%;
+}
+
+.row {
+  display: flex;
+}
+
+.square {
+  height: 100%;
+}
+
+.row:nth-child(odd) {
+  .square:nth-child(odd) {
+    background-color: white;
+  }
+
+  .square:nth-child(even) {
+    background-color: grey;
+  }
+}
+
+.row:nth-child(even) {
+  .square:nth-child(odd) {
+    background-color: grey;
+  }
+
+  .square:nth-child(even) {
+    background-color: white;
+  }
+}
