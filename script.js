@@ -15,3 +15,7 @@ for (let i = 0; i < gridOrder; i++) {
 
   containerDiv.appendChild(rowDiv);
 }
+
+containerDiv.addEventListener("mouseover", (event) => {
+  event.target.style.backgroundColor = "red";
+})
